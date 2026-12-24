@@ -1,0 +1,8 @@
+{"startAt":0,"maxResults":50,"total":2,"comments":[
+ {"self":"x","id":"502","author":{"accountId":"ana-1","displayName":"Ana","accountType":"atlassian"},"created":"2026-12-23T10:30:00.000-0300","updated":"2026-12-23T10:30:00.000-0300","jsdPublic":false,"visibility":{"type":"role","value":"Developers","identifier":"10100"},
+  "body":{"type":"doc","version":1,"content":[
+   {"type":"paragraph","content":[{"type":"mention","attrs":{"id":"eu-1","text":"@Pessoa","accessLevel":""}},{"type":"text","text":" pode ver "},{"type":"text","text":"isto","marks":[{"type":"link","attrs":{"href":"https://exemplo.com"}}]},{"type":"text","text":"?"}]},
+   {"type":"bulletList","content":[{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"um"}]}]},{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"dois"}]}]}]},
+   {"type":"mediaSingle","content":[{"type":"media","attrs":{"id":"1","type":"file"}}]},
+   {"type":"blocoNovo","content":[{"type":"paragraph","content":[{"type":"text","text":"ainda aparece"}]}]}]}},
+ {"id":"501","created":"2026-12-22T09:00:00.000+0000","body":{"type":"doc","version":1,"content":[]}}]}

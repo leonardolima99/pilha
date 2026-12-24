@@ -1,0 +1,273 @@
+[
+ {
+  "id": "m1",
+  "canal": "slack",
+  "lugar": "#impressos",
+  "motivo": "mencao",
+  "assunto": "Papel fosco ou brilho",
+  "pedido": "Posso fechar o papel fosco hoje?",
+  "detalhe": "Ela comparou as duas provas e prefere o fosco. Com o seu ok, a gráfica entrega na terça.",
+  "falas": [
+   {
+    "quem": "Rafael Braga",
+    "hora": "11:02",
+    "texto": "Chegaram as provas da gráfica. Alguém consegue olhar?"
+   },
+   {
+    "quem": "Marina Duarte",
+    "hora": "11:15",
+    "texto": "@Leonardo a gráfica mandou as duas provas. No brilho o laranja estoura e o azul fica lavado. Se você concordar, eu fecho o fosco ainda hoje e eles entregam na terça."
+   }
+  ]
+ },
+ {
+  "id": "m2",
+  "canal": "jira",
+  "lugar": "SITE-214",
+  "motivo": "ticket",
+  "assunto": "Endereço confirmado",
+  "pedido": "O mapa pode ir para o site?",
+  "detalhe": "O endereço do evento está confirmado. Falta só a sua aprovação do mapa para ele publicar.",
+  "falas": [
+   {
+    "quem": "Tomás Nogueira",
+    "hora": "10:48",
+    "texto": "Endereço confirmado com o espaço: Rua das Acácias, 120, entrada pela lateral. Deixei o mapa pronto no ambiente de teste. Se estiver ok para você, publico ainda hoje."
+   }
+  ]
+ },
+ {
+  "id": "m3",
+  "canal": "slack",
+  "lugar": "Mensagem direta",
+  "motivo": "direta",
+  "assunto": "Convite para revisar",
+  "pedido": "Você revisa o convite até amanhã?",
+  "detalhe": "O texto do convite está pronto. Ela quer sua revisão antes de disparar para 340 pessoas.",
+  "falas": [
+   {
+    "quem": "Lia Sampaio",
+    "hora": "10:31",
+    "texto": "Oi! Terminei o texto do convite. Consegue dar uma lida até amanhã de manhã? Vai para 340 pessoas, então queria mais um par de olhos."
+   }
+  ]
+ },
+ {
+  "id": "m4",
+  "canal": "slack",
+  "lugar": "#impressos",
+  "motivo": "mencao",
+  "assunto": "Prazo do arquivo final",
+  "pedido": "Quando chega o arquivo final do cartaz?",
+  "detalhe": "Eles precisam do PDF até quinta, 14h. Depois disso, a entrega passa para a outra semana.",
+  "falas": [
+   {
+    "quem": "Gráfica Horizonte",
+    "hora": "10:05",
+    "texto": "Bom dia, @Leonardo. Para manter a data, precisamos do PDF fechado do cartaz até quinta às 14h. Passando disso, só conseguimos entregar na semana seguinte."
+   }
+  ]
+ },
+ {
+  "id": "m5",
+  "canal": "bitbucket",
+  "lugar": "PR 91",
+  "motivo": "resposta",
+  "assunto": "Protótipo no ar",
+  "pedido": "Dá para aprovar sem o teste no celular?",
+  "detalhe": "Ele corrigiu o que você apontou no menu. Não testou em celular e quer saber se isso impede a aprovação.",
+  "falas": [
+   {
+    "quem": "Você",
+    "hora": "Ontem",
+    "texto": "O menu fecha sozinho quando rolo a página. Dá uma olhada?"
+   },
+   {
+    "quem": "Rafael Braga",
+    "hora": "09:52",
+    "texto": "Corrigido, era o evento de scroll. Só não testei em celular de verdade, apenas no emulador. Isso trava a aprovação ou posso testar depois?"
+   }
+  ]
+ },
+ {
+  "id": "m6",
+  "canal": "jira",
+  "lugar": "SITE-205",
+  "motivo": "ticket",
+  "assunto": "Fotos da edição passada",
+  "pedido": "Quais fotos vão para a página inicial?",
+  "detalhe": "São 24 fotos tratadas. Ela sugere a 3, a 11 e a 17, mas a escolha é sua.",
+  "falas": [
+   {
+    "quem": "Helena Prado",
+    "hora": "09:40",
+    "texto": "Subi as 24 fotos já tratadas. Para a página inicial eu iria de 3, 11 e 17, porque têm gente e respiro para o título. Você escolhe?"
+   }
+  ]
+ },
+ {
+  "id": "m7",
+  "canal": "slack",
+  "lugar": "Mensagem direta",
+  "motivo": "direta",
+  "assunto": "Lista de convidados",
+  "pedido": "Posso incluir mais 15 convidados?",
+  "detalhe": "O salão comporta, mas o buffet precisa saber hoje. O custo sobe R$ 1.200.",
+  "falas": [
+   {
+    "quem": "Caio Mendes",
+    "hora": "09:12",
+    "texto": "O patrocinador pediu mais 15 lugares. No salão cabe. O buffet cobra R$ 1.200 a mais e precisa da confirmação hoje. Posso incluir?"
+   }
+  ]
+ },
+ {
+  "id": "m8",
+  "canal": "slack",
+  "lugar": "#site",
+  "motivo": "resposta",
+  "assunto": "Texto do rodapé",
+  "pedido": "O rodapé leva o CNPJ ou só o contato?",
+  "detalhe": "O jurídico não pediu o CNPJ, mas ele acha mais seguro incluir.",
+  "falas": [
+   {
+    "quem": "Você",
+    "hora": "Ontem",
+    "texto": "Falta decidir o que entra no rodapé."
+   },
+   {
+    "quem": "Otávio Luz",
+    "hora": "08:55",
+    "texto": "O jurídico disse que o CNPJ é opcional nesse caso. Eu incluiria por segurança. O que prefere?"
+   }
+  ]
+ },
+ {
+  "id": "o1",
+  "canal": "slack",
+  "lugar": "#geral",
+  "motivo": "outro",
+  "assunto": "Reunião de sexta",
+  "pedido": "Mudou o horário da reunião de sexta",
+  "detalhe": "",
+  "falas": [
+   {
+    "quem": "Bianca Reis",
+    "hora": "11:20",
+    "texto": "Pessoal, a reunião de sexta passou das 10h para as 11h. Mesmo link."
+   }
+  ]
+ },
+ {
+  "id": "o2",
+  "canal": "jira",
+  "lugar": "SITE-198",
+  "motivo": "automatico",
+  "assunto": "Menu no celular",
+  "pedido": "Moveu o ticket para revisão",
+  "detalhe": "",
+  "falas": [
+   {
+    "quem": "Jira",
+    "hora": "11:08",
+    "texto": "Otávio Luz moveu SITE-198 \"Menu no celular\" de Em andamento para Em revisão."
+   }
+  ]
+ },
+ {
+  "id": "o3",
+  "canal": "slack",
+  "lugar": "#site",
+  "motivo": "outro",
+  "assunto": "Teste do formulário",
+  "pedido": "Quem pode testar o formulário?",
+  "detalhe": "O formulário de inscrição está no ambiente de teste. Ele quer duas pessoas testando antes de publicar.",
+  "falas": [
+   {
+    "quem": "Rafael Braga",
+    "hora": "10:57",
+    "texto": "Alguém consegue testar o formulário de inscrição no ambiente de teste? Queria duas pessoas antes de publicar."
+   }
+  ]
+ },
+ {
+  "id": "o4",
+  "canal": "bitbucket",
+  "lugar": "PR 87",
+  "motivo": "automatico",
+  "assunto": "Mudança do rodapé",
+  "pedido": "Aprovou a mudança do rodapé",
+  "detalhe": "",
+  "falas": [
+   {
+    "quem": "Bitbucket",
+    "hora": "10:40",
+    "texto": "Lia Sampaio aprovou o PR 87 \"Ajusta espaçamento do rodapé\"."
+   }
+  ]
+ },
+ {
+  "id": "o5",
+  "canal": "slack",
+  "lugar": "#site",
+  "motivo": "outro",
+  "assunto": "Campo do formulário",
+  "pedido": "O formulário pede telefone ou só e-mail?",
+  "detalhe": "Ela está montando a tela de inscrição e falta decidir se o telefone é obrigatório.",
+  "falas": [
+   {
+    "quem": "Helena Prado",
+    "hora": "10:22",
+    "texto": "No formulário de inscrição, a gente pede telefone ou só e-mail? Telefone derruba um pouco a conversão."
+   }
+  ]
+ },
+ {
+  "id": "o6",
+  "canal": "slack",
+  "lugar": "#eventos",
+  "motivo": "outro",
+  "assunto": "Mapa do salão",
+  "pedido": "Compartilhou o mapa do salão",
+  "detalhe": "",
+  "falas": [
+   {
+    "quem": "Caio Mendes",
+    "hora": "09:58",
+    "texto": "Segue o mapa do salão com as mesas numeradas."
+   }
+  ]
+ },
+ {
+  "id": "o7",
+  "canal": "jira",
+  "lugar": "SITE-220",
+  "motivo": "automatico",
+  "assunto": "Página de patrocinadores",
+  "pedido": "Criou o ticket da página de patrocinadores",
+  "detalhe": "",
+  "falas": [
+   {
+    "quem": "Jira",
+    "hora": "09:30",
+    "texto": "Tomás Nogueira criou SITE-220 \"Página de patrocinadores\"."
+   }
+  ]
+ },
+ {
+  "id": "o8",
+  "canal": "slack",
+  "lugar": "#geral",
+  "motivo": "outro",
+  "assunto": "Café da equipe",
+  "pedido": "Convidou para o café de quarta",
+  "detalhe": "",
+  "falas": [
+   {
+    "quem": "Bianca Reis",
+    "hora": "08:40",
+    "texto": "Quarta tem café da equipe às 16h, na copa. Apareçam!"
+   }
+  ]
+ }
+]

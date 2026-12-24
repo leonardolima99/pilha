@@ -1,0 +1,29 @@
+{
+  "name": "pilha",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Caixa de entrada focada: uma mensagem por vez, resposta revisada antes do envio",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml -j 4",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build && bash scripts/assinar.sh"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.5.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@fontsource/space-grotesk": "^5.2.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@tauri-apps/cli": "^2.5.0",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2",
+    "vue-tsc": "^2.2.8"
+  }
+}

@@ -1,0 +1,46 @@
+[workspace]
+members = ["jira"]
+
+[package]
+name = "pilha"
+version = "0.1.0"
+description = "Caixa de entrada focada: uma mensagem por vez, resposta revisada antes do envio"
+authors = ["dreamforge"]
+edition = "2021"
+
+[lib]
+name = "pilha_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+jira = { path = "jira" }
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+tokio = { version = "1", features = ["time", "sync", "macros", "rt"] }
+async-trait = "0.1"
+thiserror = "2"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+anthropic = { version = "0.5", default-features = false, features = ["rustls", "schemars"] }
+schemars = "1.2.3"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3", features = ["apple-native"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3", features = ["sync-secret-service", "crypto-rust"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt", "test-util"] }
+
+# Binário pequeno e rápido de abrir
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

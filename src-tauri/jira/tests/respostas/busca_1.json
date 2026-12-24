@@ -1,0 +1,1 @@
+{"issues":[{"expand":"","id":"10001","self":"https://x.atlassian.net/rest/api/3/issue/10001","key":"ABC-1","fields":{"summary":"Tela de entrada","labels":["web"],"assignee":{"accountId":"eu-1","displayName":"Pessoa de Teste","accountType":"atlassian"},"reporter":null}}],"nextPageToken":"pagina-2","isLast":false}

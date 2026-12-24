@@ -1,0 +1,16 @@
+[package]
+name = "jira"
+version = "0.1.0"
+description = "Cliente próprio da API REST v3 do Jira Cloud"
+edition = "2021"
+
+[dependencies]
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "query"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+tokio = { version = "1", features = ["time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }
