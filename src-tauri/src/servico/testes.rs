@@ -495,16 +495,35 @@ async fn arquivadas_da_mais_recente_para_a_antiga_e_voltam_mesmo_contra_o_filtro
     receber(&s, conta, vec![recebida("a", "1", false, Motivo::Mencao, 1), recebida("b", "2", false, Motivo::Outro, 2)]);
     let r = s.retrato().unwrap();
     let (a, b) = (r.pilha[0].id, r.fora[0].id);
-    let arquivadas = || ids(&fila::arquivadas(&s.banco.usar()).unwrap());
+    let arquivadas = || ids(&fila::historico(&s.banco.usar(), Estado::Arquivada).unwrap());
     fila::arquivar(&mut s.banco.usar(), &[a]).unwrap();
     std::thread::sleep(Duration::from_millis(3));
     fila::arquivar(&mut s.banco.usar(), &[b]).unwrap();
     assert_eq!(arquivadas(), [b, a]);
     // "b" estava fora do filtro: trazer de volta precisa pôr na pilha, não no "fora"
-    fila::reabrir(&mut s.banco.usar(), &[b], true).unwrap();
-    fila::trazer(&s.banco.usar(), b).unwrap();
+    fila::retomar(&mut s.banco.usar(), b).unwrap();
     assert_eq!((arquivadas(), ids(&s.retrato().unwrap().pilha)), (vec![a], vec![b]));
     // Comentário novo tira da lista sozinho
     receber(&s, conta, vec![recebida("a", "3", false, Motivo::Mencao, 3)]);
     assert!(arquivadas().is_empty());
+}
+
+#[tokio::test(start_paused = true)]
+async fn respondidas_mostram_a_resposta_so_depois_de_sair_e_podem_ser_retomadas() {
+    let s = servico();
+    let conta = conta_real(&s);
+    s.canais.lock().unwrap().insert(conta, Arc::new(Gravador::default()));
+    receber(&s, conta, vec![recebida("a", "1", false, Motivo::Mencao, 1)]);
+    let id = s.retrato().unwrap().pilha[0].id;
+    let respondidas = || fila::historico(&s.banco.usar(), Estado::Respondida).unwrap();
+    revisar(&s, id, "ok").await;
+    let resposta = fila::agendar(&mut s.banco.usar(), id, "Pode.", None).unwrap();
+    assert!(respondidas().is_empty(), "ainda dá para desfazer");
+    assert!(fila::retomar(&mut s.banco.usar(), id).is_err(), "não pode sair e voltar ao mesmo tempo");
+    s.enviar_depois(resposta).await.unwrap();
+    assert_eq!(respondidas()[0].resposta.as_deref(), Some("Pode."));
+    fila::retomar(&mut s.banco.usar(), id).unwrap();
+    let r = s.retrato().unwrap();
+    assert!(respondidas().is_empty() && r.pilha[0].id == id && r.pilha[0].rascunho.texto.is_empty());
+    assert_eq!(r.pilha[0].resposta, None);
 }

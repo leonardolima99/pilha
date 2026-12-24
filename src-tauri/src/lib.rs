@@ -42,6 +42,8 @@ pub fn run() {
             comandos::retrato,
             comandos::original,
             comandos::arquivadas,
+            comandos::respondidas,
+            comandos::retomar,
             comandos::arquivar,
             comandos::reabrir,
             comandos::para_frente,

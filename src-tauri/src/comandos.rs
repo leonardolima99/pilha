@@ -8,7 +8,7 @@ use tauri::State;
 use crate::cofre;
 use crate::dados::fila::{self, Cartao, FalaOriginal, Rascunho};
 use crate::dados::guardar_preferencia;
-use crate::dominio::{Ignorados, Regra};
+use crate::dominio::{Estado, Ignorados, Regra};
 use crate::erro::{Erro, Resultado};
 use crate::ia::nuvem;
 use crate::servico::{Previa, Proposta, Retrato, Servico};
@@ -27,7 +27,17 @@ pub fn original(s: App<'_>, id: i64) -> Resultado<Vec<FalaOriginal>> {
 
 #[tauri::command(async)]
 pub fn arquivadas(s: App<'_>) -> Resultado<Vec<Cartao>> {
-    fila::arquivadas(&s.banco.usar())
+    fila::historico(&s.banco.usar(), Estado::Arquivada)
+}
+
+#[tauri::command(async)]
+pub fn respondidas(s: App<'_>) -> Resultado<Vec<Cartao>> {
+    fila::historico(&s.banco.usar(), Estado::Respondida)
+}
+
+#[tauri::command(async)]
+pub fn retomar(s: App<'_>, id: i64) -> Resultado<()> {
+    fila::retomar(&mut s.banco.usar(), id)
 }
 
 #[tauri::command(async)]

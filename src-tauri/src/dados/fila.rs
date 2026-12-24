@@ -31,6 +31,10 @@ pub struct Cartao {
     pub quando: i64,
     pub resumo: Option<ResumoCartao>,
     pub titulo: String,
+    /// Quando foi arquivada, respondida ou reaberta.
+    pub mudou_em: i64,
+    /// A sua última mensagem, só nas respondidas.
+    pub resposta: Option<String>,
     pub rascunho: Rascunho,
 }
 
@@ -208,12 +212,23 @@ pub fn abertas(c: &Connection) -> Resultado<Vec<Cartao>> {
     cartoes(c, Estado::Aberta, "c.posicao, c.id")
 }
 
-/// Da última arquivada para a mais antiga.
-pub fn arquivadas(c: &Connection) -> Resultado<Vec<Cartao>> {
+/// Arquivadas ou respondidas, da última para a mais antiga.
+pub fn historico(c: &Connection, estado: Estado) -> Resultado<Vec<Cartao>> {
     const MAXIMO: usize = 200;
-    let mut todas = cartoes(c, Estado::Arquivada, "c.atualizada_em DESC, c.id DESC")?;
+    let mut todas = cartoes(c, estado, "c.atualizada_em DESC, c.id DESC")?;
+    if estado == Estado::Respondida {
+        let saindo = saindo(c)?;
+        todas.retain(|x| !saindo.contains(&x.id));
+    }
     todas.truncate(MAXIMO);
     Ok(todas)
+}
+
+/// Conversas com resposta que ainda dá para desfazer ou que está no meio do envio.
+fn saindo(c: &Connection) -> Resultado<Vec<i64>> {
+    Ok(c.prepare_cached("SELECT conversa_id FROM respostas WHERE estado IN ('agendada', 'enviando')")?
+        .query_map([], |l| l.get(0))?
+        .collect::<rusqlite::Result<_>>()?)
 }
 
 /// Dos canais ligados, sem o que você mandou ignorar.
@@ -225,7 +240,10 @@ fn cartoes(c: &Connection, estado: Estado, ordem: &str) -> Resultado<Vec<Cartao>
                 coalesce(d.texto, ''), coalesce(d.sugerido, ''), coalesce(d.ajustado, ''),
                 coalesce(d.revisando, 0), coalesce(d.aviso, ''), coalesce(d.sem_mencao, 0),
                 CASE WHEN m.motivo <> 'automatico' AND p.externo_id <> ?1 THEN p.id END,
-                c.etiquetas
+                c.etiquetas, c.atualizada_em,
+                CASE WHEN c.estado = 'respondida' THEN
+                    (SELECT texto FROM mensagens WHERE conversa_id = c.id AND minha = 1
+                     ORDER BY criada_em DESC, id DESC LIMIT 1) END
          FROM conversas c
          JOIN contas t ON t.id = c.conta_id
          JOIN mensagens m ON m.id = (SELECT id FROM mensagens WHERE conversa_id = c.id AND minha = 0
@@ -254,6 +272,8 @@ fn cartoes(c: &Connection, estado: Estado, ordem: &str) -> Resultado<Vec<Cartao>
             ultima: l.get(7)?,
             quando: l.get(8)?,
             titulo: l.get(9)?,
+            mudou_em: l.get(21)?,
+            resposta: l.get(22)?,
             resumo,
             rascunho: Rascunho {
                 texto: l.get(13)?,
@@ -398,6 +418,18 @@ pub fn para_o_fim(c: &Connection, conversa: i64) -> Resultado<()> {
 pub fn trazer(c: &Connection, conversa: i64) -> Resultado<()> {
     c.execute("UPDATE conversas SET forcada = 1 WHERE id = ?1", [conversa])?;
     para_frente(c, conversa)
+}
+
+/// Devolve uma arquivada ou respondida à frente da pilha, mesmo contra o filtro.
+pub fn retomar(c: &mut Connection, conversa: i64) -> Resultado<()> {
+    let tx = c.transaction()?;
+    if saindo(&tx)?.contains(&conversa) {
+        return Err(Erro::Pedido("A resposta ainda está saindo. Espere um instante.".into()));
+    }
+    tx.execute("UPDATE conversas SET estado = 'aberta', atualizada_em = ?2 WHERE id = ?1", params![conversa, agora_ms()])?;
+    trazer(&tx, conversa)?;
+    tx.commit()?;
+    Ok(())
 }
 
 pub fn arquivar(c: &mut Connection, conversas: &[i64]) -> Resultado<()> {

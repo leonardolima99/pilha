@@ -4,7 +4,7 @@ import { api } from './api'
 import { NOME_CANAL } from './textos'
 import type { Aviso, Cartao, Fala, Retrato } from './tipos'
 
-type Painel = '' | 'fora' | 'arquivadas' | 'filtro' | 'ajustes'
+type Painel = '' | 'fora' | 'arquivadas' | 'respondidas' | 'filtro' | 'ajustes'
 interface Desfazer {
   ids: number[]
   texto: string
@@ -197,13 +197,12 @@ export function trazerDeFora(id: number) {
   void trocar(() => api.trazer(id))
 }
 
-/** Volta para a frente, mesmo que o filtro a deixasse de fora. */
-export function trazerArquivada(id: number) {
+/** Arquivada ou respondida volta para a frente, mesmo que o filtro a deixasse de fora. */
+export function retomar(id: number) {
   painel.value = ''
   void trocar(async () => {
     if (desfazer.value?.ids.includes(id)) desfazer.value = null
-    await api.reabrir([id], true)
-    await api.trazer(id)
+    await api.retomar(id)
   })
 }
 

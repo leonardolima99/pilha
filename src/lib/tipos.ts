@@ -24,6 +24,10 @@ export interface Cartao {
   ultima: string
   quando: number
   titulo: string
+  /** Quando foi arquivada ou respondida. */
+  mudouEm: number
+  /** A sua última mensagem, só nas respondidas. */
+  resposta: string | null
   resumo: { assunto: string; pedido: string; detalhe: string } | null
   rascunho: Rascunho
 }

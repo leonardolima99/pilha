@@ -12,12 +12,14 @@ import Cartao from './componentes/Cartao.vue'
 import Icone from './componentes/Icone.vue'
 import Logo from './componentes/Logo.vue'
 import PainelAjustes from './componentes/PainelAjustes.vue'
-import PainelArquivadas from './componentes/PainelArquivadas.vue'
 import PainelFiltro from './componentes/PainelFiltro.vue'
 import PainelFora from './componentes/PainelFora.vue'
+import PainelHistorico from './componentes/PainelHistorico.vue'
 
 const CORES = ['#d3d6e4', '#aeb3c8', '#8b90a9', '#5d627b', '#40445a']
-const PAINEIS = { fora: PainelFora, arquivadas: PainelArquivadas, filtro: PainelFiltro, ajustes: PainelAjustes }
+const PAINEIS = {
+  fora: PainelFora, arquivadas: PainelHistorico, respondidas: PainelHistorico, filtro: PainelFiltro, ajustes: PainelAjustes
+}
 
 const cartao = ref<InstanceType<typeof Cartao>>()
 const janela = ref({ l: innerWidth, a: innerHeight })
@@ -41,6 +43,8 @@ const acaoDir = computed(() => {
   if (atual.value && edicao.texto.trim()) return ['Ajustar', 'você revisa antes de enviar']
   return ['Responder', plural(retrato.value?.respondidasHoje ?? 0, 'respondida hoje', 'respondidas hoje')]
 })
+/** O contador de respondidas só aparece quando não há nada escrito. */
+const contando = computed(() => !ocupado.value && !revisando.value && !(atual.value && edicao.texto.trim()))
 const paraDireita = () => direita(() => cartao.value?.focar())
 
 function tecla(e: KeyboardEvent) {
@@ -121,7 +125,8 @@ onUnmounted(() => {
       />
       <Acao
         lado="dir" :nome="acaoDir[0]" :nota="acaoDir[1]"
-        :disabled="!atual || !!ocupado || (revisando && !edicao.ajustado.trim())" @agir="paraDireita"
+        :disabled="!atual || !!ocupado || (revisando && !edicao.ajustado.trim())" :abre="contando"
+        @agir="paraDireita" @abrir="painel = 'respondidas'"
       />
       <button id="fora" @click="painel = 'fora'">{{ fora.length }} fora da pilha <Icone nome="adiante" /></button>
       <div id="fim" aria-live="polite">
@@ -144,7 +149,7 @@ onUnmounted(() => {
 
     <div id="veu" @click="painel = ''" />
     <aside id="painel" aria-label="Painel lateral">
-      <component :is="PAINEIS[painel]" v-if="painel && retrato" />
+      <component :is="PAINEIS[painel]" :key="painel" v-if="painel && retrato" />
     </aside>
   </main>
 </template>

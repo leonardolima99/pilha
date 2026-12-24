@@ -150,3 +150,7 @@ h2{margin:0;font:700 clamp(22px,2vh + 8px,26px)/1.18 var(--t);letter-spacing:-.0
 .mencao.fora{background:none;color:var(--suave);font-weight:500;padding:0 8px}
 .mencao.fora:hover{color:var(--azul)}
 #painel .campo:has(input){align-items:center}
+#dir .agir,#dir .ver{margin-left:auto}
+#dir .ver svg.i{margin-right:-5px}
+.mais .dita{margin-top:8px!important;padding-left:12px;border-left:2px solid var(--foco);white-space:pre-line}
+.mais .dita b{display:block;color:#fff;font-size:13px}
