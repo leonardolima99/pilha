@@ -4,6 +4,7 @@ members = ["jira"]
 [package]
 name = "pilha"
 version = "0.1.0"
+license = "MIT"
 description = "Caixa de entrada focada: uma mensagem por vez, resposta revisada antes do envio"
 authors = ["dreamforge"]
 edition = "2021"

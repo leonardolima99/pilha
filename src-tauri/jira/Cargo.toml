@@ -1,6 +1,7 @@
 [package]
 name = "jira"
 version = "0.1.0"
+license = "MIT"
 description = "Cliente próprio da API REST v3 do Jira Cloud"
 edition = "2021"
 

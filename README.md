@@ -90,3 +90,7 @@ pnpm test:rust
 | `src/componentes/` | Cartão e painéis |
 
 Hoje o Jira é o único canal. Para acrescentar outro, crie um arquivo em `canais/` que implemente `Canal`.
+
+## Licença
+
+[MIT](LICENSE)
